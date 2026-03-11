@@ -1,0 +1,96 @@
+---
+// src/pages/[subdomain]/index.astro
+
+// Importamos TODOS los componentes que podríamos necesitar
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import SectionRenderer from "../../../components/utils/SectionRenderer.astro";
+
+// Importamos TODAS las configuraciones de clientes
+
+//Mapelle
+import { config as nmLanding005Config } from "../../../config/mapelle/nm-landing-005";
+import { config as nmLanding006Config } from "../../../config/mapelle/nm-landing-006";
+import { config as nmLanding007Config } from "../../../config/mapelle/nm-landing-007";
+import { config as nmLanding008Config } from "../../../config/mapelle/nm-landing-008";
+
+//DemoClient
+import { config as demoLanding001Config } from "../../../config/democlient/oferta-especial";
+import { config as designBonoWhatsappConfig } from "../../../config/templates/design-bono-whatsapp";
+import { config as designCharacterVipConfig } from "../../../config/templates/design-character-vip";
+import { config as designJokerCarouselConfig } from "../../../config/templates/design-joker-carousel"; // Usando el mismo config como placeholder
+import { config as designTrustbetConfig } from "../../../config/templates/design-trustbet";
+import { config as designCasinoproConfig } from "../../../config/templates/design-casinopro";
+import { config as designGanamosBetConfig } from "../../../config/templates/design-ganamos-net";
+import { config as agusConfig } from "../../../config/democlient/agus";
+
+//Nuevo
+//import { config as vlnLanding001Config } from "../../../config/valen/vln-landing-001";
+
+export async function getStaticPaths() {
+  return [
+    //Mapa
+    { params: { subdomain: "nm-landing-005" } },
+    { params: { subdomain: "nm-landing-006" } },
+    { params: { subdomain: "nm-landing-007" } },
+    { params: { subdomain: "nm-landing-008" } },
+
+    //DemoClient
+
+    { params: { subdomain: "oferta-especial" } },
+    { params: { subdomain: "design-bono-whatsapp" } },
+    { params: { subdomain: "design-character-vip" } },
+    { params: { subdomain: "design-joker-carousel" } },
+    { params: { subdomain: "design-trustbet" } },
+    { params: { subdomain: "design-casinopro" } },
+    { params: { subdomain: "design-ganamos-net" } },
+    { params: { subdomain: "agus" } },
+
+    //Nuevo
+    //{ params: { subdomain: "vln-landing-001" } },
+  ];
+}
+
+const configs = {
+  "nm-landing-005": nmLanding005Config,
+  "nm-landing-006": nmLanding006Config,
+  "nm-landing-007": nmLanding007Config,
+  "nm-landing-008": nmLanding008Config,
+
+  "oferta-especial": demoLanding001Config,
+  "design-bono-whatsapp": designBonoWhatsappConfig,
+  "design-character-vip": designCharacterVipConfig,
+  "design-joker-carousel": designJokerCarouselConfig, // Usando el mismo config como placeholder
+  "design-trustbet": designTrustbetConfig,
+  "design-casinopro": designCasinoproConfig,
+  "design-ganamos-net": designGanamosBetConfig,
+  agus: agusConfig,
+
+  //vln-landing-001": vlnLanding001Config,
+};
+
+const { subdomain } = Astro.params;
+
+const config = configs[subdomain as keyof typeof configs];
+
+// Fondo del config activo (si existe)
+const backgroundSection = config.sections.find((s) => s.type === "background");
+const starCount = backgroundSection ? backgroundSection.data.starCount : 0;
+
+// Si no hay config, Astro no renderizará la página
+if (!config) {
+  return new Response(null, { status: 404 });
+}
+---
+
+<BaseLayout
+  title={config.seo.title}
+  description={config.seo.description}
+  theme={config.theme}
+  tracking={config.tracking}
+>
+  <SectionRenderer
+    sections={config.sections}
+    theme={config.theme}
+    logo={config.logo}
+  />
+</BaseLayout>

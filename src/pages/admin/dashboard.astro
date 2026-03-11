@@ -1,0 +1,59 @@
+---
+import { createSupabaseClient } from '@/lib/supabase/server';
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import { Icon } from 'astro-icon/components'; // Para los iconos
+
+export const prerender = false;
+// El middleware ya ha verificado la sesión y la ha puesto en `locals`
+const session = Astro.locals.session;
+if (!session) {
+  // Medida de seguridad adicional, aunque el middleware ya debería haber redirigido
+  return Astro.redirect('/');
+}
+
+const supabase = createSupabaseClient(Astro.cookies);
+const { data: landings, error } = await supabase.from('landings').select('id, config, client_slug, slug');
+
+// RLS se encarga de filtrar para que solo obtengamos las landings del usuario actual.
+---
+<AdminLayout title="Dashboard">
+  <div class="min-h-screen bg-surface-bg flex items-center justify-center p-4">
+    <div class="w-full max-w-4xl mx-auto">
+    <h1 class="text-4xl font-bold text-white mb-10">Mis Landing Pages</h1>
+
+      <div class="bg-surface-card rounded-xl shadow-2xl p-6 sm:p-8">
+        <div class="space-y-4">
+          {landings && landings.length > 0 ? (
+            landings.map(landing => (
+              <div class="bg-gray-700/50 p-4 rounded-lg flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                  <!-- 
+                    Porqué: Implementamos el placeholder en lugar de la miniatura.
+                    Es técnicamente viable para el MVP. 
+                  -->
+               
+                  <div>
+                    <h2 class="font-bold text-white">
+                      {landing.config.seo.title || 'Landing Sin Título'}
+                    </h2>
+                    <a class="text-sm text-gray-400 cursor-pointer" href={`${Astro.url.origin}/${landing.client_slug}/${landing.slug}`} target="_blank" title="Haz clic para abrir en una nueva pestaña">
+                      {landing.slug}
+                    </a>
+                  </div>
+                </div>
+                <a href={`/admin/editor/${landing.id}`} class="flex items-center cursor-pointer px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md" title="Editar Landing">
+                  <Icon name="heroicons:pencil-solid" class="w-4 h-4 mr-2" />
+                  Editar
+                </a>
+              </div>
+            ))
+          ) : (
+            <p class="text-gray-400 text-center py-8">
+              No tienes landings asignadas. Contacta al administrador.
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
+  </div>
+</AdminLayout>

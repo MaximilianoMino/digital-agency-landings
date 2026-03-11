@@ -1,0 +1,56 @@
+---
+// src/components/sections/GridSection.astro
+import Card from "../ui/Card.astro";
+
+// Definimos los datos que espera esta sección
+interface GridItem {
+  title?: string;
+  imageSrc: string;
+  imageAlt: string;
+}
+
+interface Props {
+  data: {
+    title?: string;
+    subtitle?: string;
+    items: GridItem[]; // La sección recibe una lista de items/cards
+    gridCols?: number; // Para controlar el número de columnas
+    itemVariant?: "circle" | "square";
+  };
+}
+const { data } = Astro.props;
+const gridCols = data.gridCols || 3; // Por defecto 3 columnas
+---
+
+<section class="w-full py-16 md:py-24">
+  <div class="container mx-auto px-4">
+    {
+      data.title && (
+        <h2 class="font-heading text-4xl md:text-5xl text-center text-primary mb-4">
+          {data.title}
+        </h2>
+      )
+    }
+    {
+      data.subtitle && (
+        <p class="text-xl text-center text-gray-300 mb-12 md:mb-16 max-w-3xl mx-auto">
+          {data.subtitle}
+        </p>
+      )
+    }
+    <div
+      class={`grid grid-cols-1 md:grid-cols-${gridCols} gap-y-12 md:gap-x-8`}
+    >
+      {
+        data.items.map((item) => (
+          <Card
+            title={item.title}
+            imageSrc={item.imageSrc}
+            imageAlt={item.imageAlt}
+            variant={data.itemVariant || "default"}
+          />
+        ))
+      }
+    </div>
+  </div>
+</section>

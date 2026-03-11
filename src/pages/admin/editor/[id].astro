@@ -1,0 +1,274 @@
+---
+import { createSupabaseClient } from "@/lib/supabase/server";
+import AdminLayout from "@/layouts/AdminLayout.astro";
+import TextInput from "@/components/common/TextInput.astro";
+import WhatsAppInputGroup from "@/components/common/WhatsAppInputGroup.astro";
+import { Icon } from "astro-icon/components";
+
+export const prerender = false;
+const { id } = Astro.params;
+if (!id) return Astro.redirect("/admin/dashboard");
+
+const supabase = createSupabaseClient(Astro.cookies);
+const { data: landing, error } = await supabase
+  .from("landings")
+  .select("id, config, client_slug, slug")
+  .eq("id", id)
+  .single();
+
+if (error || !landing) {
+  return Astro.redirect("/admin/dashboard");
+}
+
+const config = landing.config;
+
+const heroSectionData =
+  config.sections.find((s: any) => s.type === "hero")?.data || {};
+const footerSectionData =
+  config.sections.find((s: any) => s.type === "stickyBanner")?.data || {};
+---
+
+<AdminLayout title={`Editando: ${config.seo.title}`}>
+  <!-- 
+    Porqué: Cabecera sticky. El botón de guardado siempre está visible, 
+    incluso si el formulario crece. Crítico para una buena UX.
+  -->
+
+  <!-- Columna Izquierda: Formulario -->
+  <div
+    class="lg:flex lg:space-x-12 lg:space-y-0 h-full w-full p-6 overflow-y-auto bg-gray-800 border-r border-gray-700 space-y-12"
+  >
+    <form id="editor-form" class="space-y-8 w-full lg:w-1/2 m-auto">
+      <div
+        class="sticky top-0 z-10 bg-surface-card/80 backdrop-blur-sm border-b border-gray-700"
+      >
+        <div class="mx-auto py-3 flex items-center justify-between">
+          <div
+            class="flex items-center cursor-pointer"
+            onclick="window.location.href='/admin/dashboard'"
+          >
+            <Icon
+              name="heroicons:arrow-left"
+              class="w-5 h-5 inline-block mr-2"
+            />
+            <p
+              class="text-sm text-gray-400 font-semibold text-white cursor-pointer"
+            >
+              Volver al dashboard
+            </p>
+          </div>
+          <button
+            id="save-button"
+            class="btn-disabled flex items-center text-white bg-gray-400 px-4 py-2 rounded-md cursor-not-allowed"
+            disabled
+          >
+            <Icon name="heroicons:check-circle" class="w-5 h-5" />
+            Guardar Cambios
+          </button>
+        </div>
+      </div>
+      <input type="hidden" name="landingId" value={landing.id} />
+
+      <!-- 
+          Porqué: Estructura de formulario clara y sin ambigüedades. 
+          Esto es un requerimiento funcional, no solo estético.
+        -->
+
+      <TextInput
+        label="Título de la landing"
+        name="seo.title"
+        value={config.seo.title}
+        placeholder="Ej: Landing de Casino XYZ"
+      />
+
+      <fieldset class="space-y-4">
+        <legend class="text-lg font-semibold text-white">WhatsApp</legend>
+        <WhatsAppInputGroup
+          label="Número/s de WhatsApp"
+          name="hero.whatsappNumber"
+          value={heroSectionData.whatsappNumber}
+        />
+
+        <TextInput
+          label="Texto del botón WhatsApp"
+          name="hero.buttonText"
+          value={heroSectionData.buttonText}
+        />
+
+        <TextInput
+          label="Mensaje de WhatsApp"
+          name="hero.whatsappMessage"
+          value={heroSectionData.whatsappMessage}
+        />
+      </fieldset>
+
+      <fieldset class="space-y-4">
+        <legend class="text-lg font-semibold text-white">Tracking</legend>
+        <TextInput
+          label="Facebook Pixel ID"
+          name="tracking.facebookPixelId"
+          value={config.tracking.facebookPixelId}
+        />
+      </fieldset>
+
+      <fieldset class="space-y-4">
+        <legend class="text-lg font-semibold text-white"
+          >Contenido del Hero</legend
+        >
+        <TextInput
+          label="Título Principal"
+          name="hero.title"
+          value={heroSectionData.title}
+        />
+        <TextInput
+          label="Subtítulo"
+          name="hero.subtitle"
+          value={heroSectionData.subtitle}
+        />
+      </fieldset>
+
+      <TextInput
+        label="Pie de página"
+        name="stickyBanner.text"
+        value={footerSectionData.text}
+        placeholder="Ej: Landing de Casino XYZ"
+      />
+    </form>
+
+    <div class="w-full min-h-[400px] lg:w-1/2 m-auto bg-surface-bg p-4">
+      <div
+        class="w-full h-full min-h-[400px] bg-white rounded-lg shadow-inner overflow-hidden"
+      >
+        <iframe
+          id="preview-frame"
+          src={`/${landing.client_slug}/${landing.slug}`}
+          class="w-full h-full min-h-[400px]"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script define:vars={{ initialConfig: config }}>
+    // Script completo para manejar estados y preview
+    const form = document.getElementById("editor-form");
+    const saveButton = document.getElementById("save-button");
+    const previewFrame = document.getElementById("preview-frame");
+
+    let hasChanges = false;
+    let isSaving = false;
+
+    function updateButtonState(state, message = "Guardar Cambios") {
+      saveButton.innerHTML = message;
+      saveButton.className = ""; // Limpia clases
+      switch (state) {
+        case "disabled":
+          saveButton.classList.add("btn-disabled");
+          saveButton.disabled = true;
+          break;
+        case "ready":
+          saveButton.classList.add(
+            "cursor-pointer",
+            "bg-yellow-500",
+            "hover:bg-yellow-400",
+            "px-4",
+            "py-2",
+            "rounded-md",
+            "text-black"
+          );
+          saveButton.disabled = false;
+          break;
+        case "saving":
+          saveButton.classList.add(
+            "btn-disabled",
+            "flex",
+            "cursor-pointer",
+            "bg-yellow-500",
+            "hover:bg-yellow-400",
+            "px-4",
+            "py-2",
+            "rounded-md",
+            "text-black"
+          );
+          saveButton.innerHTML = `<svg class="animate-spin -ml-1 mr-3 h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Guardando...`;
+          saveButton.disabled = true;
+          break;
+        case "success":
+          saveButton.classList.add(
+            "btn",
+            "cursor-pointer",
+            "bg-yellow-500",
+            "hover:bg-yellow-400",
+            "px-4",
+            "py-2",
+            "rounded-md",
+            "text-black"
+          );
+          saveButton.disabled = true;
+          break;
+      }
+    }
+
+    form.addEventListener("input", () => {
+      if (!hasChanges && !isSaving) {
+        hasChanges = true;
+        updateButtonState("ready");
+      }
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!hasChanges || isSaving) return;
+
+      isSaving = true;
+      updateButtonState("saving");
+
+      const formData = new FormData(form);
+      const landingId = formData.get("landingId");
+
+      const updatedFields = {};
+      // Obtenemos un array de keys únicas del formulario
+      const keys = [...new Set(Array.from(formData.keys()))];
+
+      keys.forEach((key) => {
+        // Ignoramos el landingId que ya hemos extraído
+        if (key === "landingId") return;
+
+        // Usamos .getAll() para capturar todos los valores con el mismo nombre.
+        // Esto es clave para el campo de WhatsApp.
+        const values = formData.getAll(key);
+
+        // Si solo hay un valor, lo guardamos como string.
+        // Si hay varios, los unimos con una coma.
+        if (values.length === 1) {
+          updatedFields[key] = values[0];
+        } else {
+          // Filtramos valores vacíos antes de unir
+          updatedFields[key] = values.filter((v) => v.trim() !== "").join(",");
+        }
+      });
+
+      const response = await fetch("/api/landings/update", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ landingId, updatedFields }),
+      });
+
+      if (response.ok) {
+        // Recargamos el iframe
+        const currentSrc = previewFrame.src; // Agregamos un timestamp para forzar una recarga y evitar el caché del navegador
+        const newSrc = currentSrc.split("?")[0] + `?t=${new Date().getTime()}`;
+        previewFrame.src = newSrc;
+        updateButtonState("success", "¡Guardado!");
+        setTimeout(() => {
+          hasChanges = false;
+          isSaving = false;
+          updateButtonState("disabled");
+        }, 2000);
+      } else {
+        // Manejo de error
+        isSaving = false;
+        // Aquí puedes implementar un estado de error
+        updateButtonState("ready", "Error - Reintentar");
+      }
+    });
+  </script>
+</AdminLayout>

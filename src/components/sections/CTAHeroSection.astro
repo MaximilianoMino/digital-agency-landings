@@ -1,0 +1,52 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  primaryButton: {
+    text: string;
+    icon: string;
+    action: string;
+  };
+  secondaryButton: {
+    text: string;
+    icon: string;
+    action: string;
+  };
+}
+
+const { title, description, primaryButton, secondaryButton } = Astro.props;
+---
+
+<section class="py-20">
+  <div class="container mx-auto px-4">
+    <div
+      class="max-w-4xl mx-auto bg-gradient-to-r from-blue-600 to-purple-600 rounded-3xl p-12 text-center"
+    >
+      <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+        {title}
+      </h2>
+
+      <p class="text-xl text-white/90 mb-10 max-w-2xl mx-auto">
+        {description}
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a
+          href={primaryButton.action}
+          class="inline-flex items-center justify-center px-8 py-4 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-full transition-colors duration-300"
+        >
+          <span class="mr-2">{primaryButton.icon}</span>
+          {primaryButton.text}
+        </a>
+
+        <a
+          href={secondaryButton.action}
+          class="inline-flex items-center justify-center px-8 py-4 border-2 border-white text-white font-semibold rounded-full hover:bg-white hover:text-blue-600 transition-all duration-300"
+        >
+          <span class="mr-2">{secondaryButton.icon}</span>
+          {secondaryButton.text}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

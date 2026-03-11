@@ -1,0 +1,73 @@
+---
+// src/components/utils/SectionRenderer.astro
+
+// Importa todos los componentes de sección posibles
+import type { Section } from "../../config/types";
+import GameCarousel from "../features/GameCarousel.astro";
+import WinnerToast from "../features/WinnerToast.astro";
+import Hero from "../sections/Hero.astro";
+import PaymentMethods from "../sections/PaymentMethods.astro";
+import ServicesSection from "../sections/ServicesSection.astro";
+import StatsSection from "../sections/StatsSection.astro";
+import StickyBanner from "../ui/StickyBanner.astro";
+
+interface Props {
+  sections: Section[];
+  theme?: {
+    heroContainer?: {
+      style: "blurred-box" | "transparent" | "solid-box";
+      backgroundColor?: string;
+      borderColor?: string;
+    };
+  };
+  slug: string;
+  client_slug: string;
+  logo?: { src: string; alt: string }; // NUEVO
+}
+const { sections, theme, logo, slug, client_slug } = Astro.props;
+---
+
+<main class="relative flex flex-col items-center justify-center pt-20">
+  <!-- Le pasamos tanto las secciones como el tema al renderer -->
+  {
+    sections.map((section) => {
+      // Lógica especial para componentes que necesitan personalización de estilo
+      if (section.type === "hero") {
+        return (
+          <Hero
+            {...section.data}
+            slug={slug}
+            client_slug={client_slug}
+            containerStyle={theme?.heroContainer}
+            logo={logo}
+          />
+        );
+      }
+
+      if (section.type === "gameCarousel") {
+        return <GameCarousel games={section.data.games} />;
+      }
+
+      if (section.type === "paymentMethods") {
+        return <PaymentMethods data={section.data} />;
+      }
+
+      if (section.type === "stats") {
+        return <StatsSection stats={section.data.stats} />;
+      }
+
+      if (section.type === "services") {
+        return <ServicesSection services={section.data.services} />;
+      }
+
+      if (section.type === "stickyBanner" && section.data.enabled) {
+        return <StickyBanner data={section.data} />;
+      }
+      if (section.type === "winnerToast" && section.data.enabled) {
+        return <WinnerToast winners={section.data.winners} />;
+      }
+
+      return null;
+    })
+  }
+</main>

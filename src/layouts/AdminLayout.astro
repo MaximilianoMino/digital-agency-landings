@@ -1,0 +1,52 @@
+---
+interface Props {
+  title: string;
+}
+import { Image } from "astro:assets";
+import { ClientRouter } from "astro:transitions";
+
+const { title } = Astro.props;
+const userEmail = Astro.locals.session?.user?.email; // Obtenemos el email para mostrarlo
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title} | Strafe Admin</title>
+    <!-- Aquí irían los <link> a tus hojas de estilo para el panel de admin -->
+    <!-- Puedes usar Tailwind como en el resto del proyecto -->
+  </head>
+  <body class="bg-[#121212] text-[#e5e7eb] min-h-screen flex flex-col">
+    <header class="flex justify-between items-center gap-4 p-4 bg-[#1e1f2d]">
+      <div class="">
+        <a class="font-bold text-2xl text-yellow-500" href="/admin/dashboard"
+          ><Image
+            src="/logos/strafe.webp"
+            alt="Logo"
+            width={150}
+            height={150}
+          /></a
+        >
+      </div>
+      <div class="text-sm text-gray-400 flex flex-col sm:flex-row items-center">
+        {userEmail && <span>{userEmail}</span>}
+        <form
+          action="/api/auth/logout"
+          method="post"
+          style="display: inline; margin-left: 1rem;"
+        >
+          <button title="Cerrar Sesión" type="submit">Cerrar Sesión</button>
+        </form>
+      </div>
+    </header>
+
+    <main class="flex-1 font-sans">
+      <slot />
+      <!-- Aquí es donde se inyectará el contenido de cada página (dashboard, editor, etc.) -->
+    </main>
+    <ClientRouter />
+  </body>
+</html>

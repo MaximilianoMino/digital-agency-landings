@@ -1,0 +1,139 @@
+---
+// src/components/common/WhatsAppInputGroup.astro
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  label: string;
+  name: string;
+  value?: string;
+}
+
+const { label, name, value = "" } = Astro.props;
+
+let initialNumbers: string[] = [];
+
+if (typeof value === "string") {
+  initialNumbers = value
+    .split(",")
+    .map((num) => num.trim())
+    .filter((num) => num !== "");
+}
+if (Array.isArray(value)) {
+  initialNumbers = Array.from(new Set(value)); // Elimina duplicados
+}
+
+if (initialNumbers.length === 0) {
+  initialNumbers.push("");
+}
+---
+
+<fieldset class="space-y-2">
+  <legend class="text-lg font-semibold text-white">{label}</legend>
+  <div id="whatsapp-inputs-container" class="space-y-2">
+    {
+      initialNumbers.map((number, index) => {
+        return (
+          <div class="flex items-center gap-2 whatsapp-input-row">
+            <input
+              type="tel"
+              name={name}
+              value={number}
+              placeholder="Ej: +5491122334455"
+              class="flex-grow bg-gray-700 border-gray-600 rounded-lg text-white placeholder-gray-400 focus:ring-yellow-500 focus:border-yellow-500"
+            />
+            {index > 0 && (
+              <button
+                title="Eliminar número"
+                type="button"
+                class="remove-whatsapp-btn text-gray-400 hover:text-red-500 transition-colors"
+              >
+                <Icon
+                  name="heroicons:minus-circle"
+                  class="w-6 h-6 pointer-events-none"
+                />
+              </button>
+            )}
+            <button
+              title="Agregar otro número"
+              type="button"
+              class="add-whatsapp-btn text-gray-400 hover:text-green-500 transition-colors"
+            >
+              <Icon
+                name="heroicons:plus-circle"
+                class="w-6 h-6 pointer-events-none"
+              />
+            </button>
+          </div>
+        );
+      })
+    }
+  </div>
+</fieldset>
+
+<template id="whatsapp-input-template">
+  <div class="flex items-center gap-2 whatsapp-input-row">
+    <input
+      type="tel"
+      name={name}
+      value=""
+      placeholder="Ej: +5491122334455"
+      class="flex-grow bg-gray-700 border-gray-600 rounded-lg text-white placeholder-gray-400 focus:ring-yellow-500 focus:border-yellow-500"
+    />
+    <div class="flex items-center">
+      <button
+        title="Eliminar número"
+        type="button"
+        class="remove-whatsapp-btn text-gray-400 hover:text-red-500 transition-colors"
+      >
+        <Icon
+          name="heroicons:minus-circle"
+          class="w-6 h-6 pointer-events-none"
+        />
+      </button>
+      <button
+        title="Agregar otro número"
+        type="button"
+        class="add-whatsapp-btn text-gray-400 hover:text-green-500 transition-colors"
+      >
+        <Icon
+          name="heroicons:plus-circle"
+          class="w-6 h-6 pointer-events-none"
+        />
+      </button>
+    </div>
+  </div>
+</template>
+
+<script>
+  function initializeWhatsAppInputs() {
+    const container = document.getElementById("whatsapp-inputs-container");
+    const template = document.getElementById("whatsapp-input-template");
+
+    if (container && !container.dataset.whatsappListenerAttached) {
+      container.addEventListener("click", (e) => {
+        const target = e.target;
+        if (!(target instanceof HTMLElement)) return;
+
+        const addBtn = target.closest(".add-whatsapp-btn");
+        if (addBtn && template instanceof HTMLTemplateElement) {
+          const newRow = template.content.cloneNode(true);
+          container.appendChild(newRow);
+          container.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+
+        const removeBtn = target.closest(".remove-whatsapp-btn");
+        if (removeBtn) {
+          const rowToRemove = removeBtn.closest(".whatsapp-input-row");
+          if (rowToRemove) {
+            rowToRemove.remove();
+            container.dispatchEvent(new Event("input", { bubbles: true }));
+          }
+        }
+      });
+      container.dataset.whatsappListenerAttached = "true";
+    }
+  }
+
+  // Usamos el listener de Astro como primera opción por si usas View Transitions
+  document.addEventListener("astro:page-load", initializeWhatsAppInputs);
+</script>

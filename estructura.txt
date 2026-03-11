@@ -1,0 +1,883 @@
+.env.local
+.gitignore
+astro.config.mjs
+estructura.txt
+package-lock.json
+package.json
+README.MD
+tailwind.config.js
+tsconfig.json
+.vscode/
+public/
+public/desktop.ini
+public/favicon.svg
+public/mock.svg
+public/backgrounds/
+public/backgrounds/bg_mtt.webp
+public/backgrounds/bg_notice.webp
+public/backgrounds/bg_rg.webp
+public/backgrounds/caesars-hero-loop_2K_cover.webp
+public/backgrounds/casino-.mp4
+public/backgrounds/casino-bg-slots-machines.webp
+public/backgrounds/casino-floor.jpg
+public/backgrounds/casino-people.mp4
+public/backgrounds/casino-poker.mp4
+public/backgrounds/casino-video.mp4
+public/backgrounds/dados_rodando.mp4
+public/backgrounds/futuristic-casino-architecture.webp
+public/backgrounds/slot-machine.webp
+public/backgrounds/view-slot-machines-casino.webp
+public/characters/
+public/characters/crash-icon.webp
+public/characters/genie-character.webp
+public/characters/promo-img.webp
+public/characters/promotions-dog.webp
+public/characters/spaceman-icon.webp
+public/examples/
+public/examples/color.png
+public/examples/images.png
+public/examples/video.gif
+public/fonts/
+public/fonts/poppins-v24-latin-regular.woff2
+public/games/
+public/games/beware-the-deep.webp
+public/games/big-bass.webp
+public/games/boat-bonanza.webp
+public/games/congo-clash.webp
+public/games/gold-party.webp
+public/games/ice-lobster.webp
+public/games/Joker-jewels.webp
+public/games/masks-of-fire.webp
+public/games/Mega-bonanza.webp
+public/games/olympus.webp
+public/games/pot-of-fortune.webp
+public/games/reel-in-wonderland.webp
+public/games/ripe-rewards.webp
+public/games/sugar-rush.webp
+public/games/sweet-bonanza.webp
+public/games/tajmahal.webp
+public/games/tomb-of-gold.webp
+public/games/zeus-hades.webp
+public/logos/
+public/logos/genius.webp
+public/logos/logo-bet-new.webp
+public/logos/logo-ganamos-net.webp
+public/logos/mb-agencia-digital-logo.png
+public/logos/modalMaskot.webp
+public/logos/strafe_logo.webp
+public/logos/strafe.webp
+public/logos/trafficker-black-adds-logo.webp
+public/payment/
+public/payment/bank-method.webp
+public/payment/mercado-pago.webp
+public/payment/uala-seeklogo.webp
+scripts/
+scripts/migrate.ts
+scripts/test-rotation.ts
+src/
+src/env.d.ts
+src/middleware.ts
+src/assets/
+src/assets/astro.svg
+src/assets/background.svg
+src/components/
+src/components/common/
+src/components/common/TextInput.astro
+src/components/common/WhatsAppInputGroup.astro
+src/components/features/
+src/components/features/AnimatedBackground.astro
+src/components/features/GameCarousel.astro
+src/components/features/WinnerToast.astro
+src/components/sections/
+src/components/sections/CTAHeroSection.astro
+src/components/sections/GridSection.astro
+src/components/sections/Hero.astro
+src/components/sections/PaymentMethods.astro
+src/components/sections/ServicesSection.astro
+src/components/sections/StatsSection.astro
+src/components/sections/TestimonialsSection.astro
+src/components/ui/
+src/components/ui/Card.astro
+src/components/ui/DesignCard.astro
+src/components/ui/StickyBanner.astro
+src/components/utils/
+src/components/utils/componentMap.ts
+src/components/utils/SectionRenderer.astro
+src/config/
+src/config/types.ts
+src/config/brezzo/
+src/config/brezzo/mb-agencia-digital.ts
+src/config/brezzo/mb-landing-001.ts
+src/config/brezzo/mb-landing-005.ts
+src/config/brezzo/mb-landing-006.ts
+src/config/brezzo/mb-landing-007.ts
+src/config/brezzo/mb-landing-008.ts
+src/config/brezzo/mb-landing-idx.ts
+src/config/democlient/
+src/config/democlient/agus.ts
+src/config/democlient/oferta-especial.ts
+src/config/mapelle/
+src/config/mapelle/nm-landing-003.ts
+src/config/mapelle/nm-landing-005.ts
+src/config/mapelle/nm-landing-006.ts
+src/config/mapelle/nm-landing-007.ts
+src/config/mapelle/nm-landing-008.ts
+src/config/templates/
+src/config/templates/design-bono-whatsapp.ts
+src/config/templates/design-casinopro.ts
+src/config/templates/design-character-vip.ts
+src/config/templates/design-ganamos-net.ts
+src/config/templates/design-joker-carousel.ts
+src/config/templates/design-trustbet.ts
+src/config/valen/
+src/config/valen/vln-landing-001.ts
+src/layouts/
+src/layouts/AdminLayout.astro
+src/layouts/BaseLayout.astro
+src/lib/
+src/lib/supabase.ts
+src/lib/supabase/
+src/lib/supabase/client.ts
+src/lib/supabase/middleware.ts
+src/lib/supabase/server.ts
+src/pages/
+src/pages/404.astro
+src/pages/catalogo.astro
+src/pages/index.astro
+src/pages/login.astro.example
+src/pages/[client]/
+src/pages/[client]/[slug].astro
+src/pages/admin/
+src/pages/admin/dashboard.astro
+src/pages/admin/editor/
+src/pages/admin/editor/[id].astro
+src/pages/api/
+src/pages/api/auth/
+src/pages/api/auth/login.ts
+src/pages/api/auth/logout.ts
+src/pages/api/landings/
+src/pages/api/landings/update.ts
+src/pages/igaming/
+src/pages/igaming/[subdomain]/
+src/pages/igaming/[subdomain]/index.astro
+src/styles/
+src/styles/global.css
+
+--- File: scripts/migrate.ts ---
+import { createClient } from '@supabase/supabase-js';
+import { config as landingConfig } from '../src/config/mapelle/nm-landing-003'; 
+import dotenv from 'dotenv';
+import yargs from 'yargs/yargs';
+import { hideBin } from 'yargs/helpers';
+
+// --- CONFIGURACIÓN ---
+
+dotenv.config({ path: '.env.local' });
+
+const supabaseUrl = process.env.PUBLIC_SUPABASE_URL!;
+const supabaseKey = process.env.PUBLIC_SUPABASE_SERVICE_KEY!;
+const supabase = createClient(supabaseUrl, supabaseKey);
+
+// 1. Definir y leer argumentos
+const argv = yargs(hideBin(process.argv))
+	.option('mode', {
+		alias: 'm',
+		description: 'Operation mode: insert, update, or upsert',
+		type: 'string',
+		choices: ['insert', 'update', 'upsert'], // Limitar a modos válidos
+		demandOption: true,
+	})
+	.option('slug', {
+		alias: 's',
+		description: 'The target slug for the operation',
+		type: 'string',
+		demandOption: true,
+	})
+	.help()
+	.argv as { mode: 'insert' | 'update' | 'upsert', slug: string }; 
+
+const { mode, slug: SLUG } = argv; // El SLUG ahora viene del argumento
+const USER_ID = '69e6e538-3633-47ad-8c83-c2c3af219b93';
+const CLIENT_SLUG = 'mplle';
+
+async function executeOperation() {
+	console.log(`Starting operation: ${mode.toUpperCase()} on slug: ${SLUG}...`);
+
+	const dataPayload = {
+		user_id: USER_ID,
+		slug: SLUG, 
+		client_slug: CLIENT_SLUG,
+		config: landingConfig,
+	};
+
+	let query = supabase.from('landings');
+	let result;
+
+	switch (mode) {
+		case 'insert':
+			// FALLA si el slug ya existe. ¡Fuerza la creación!
+			result = await query.insert(dataPayload).select('*').single();
+			break;
+
+		case 'update':
+			// FALLA si el slug NO existe. ¡Fuerza la actualización!
+			result = await query.update(dataPayload).eq('slug', SLUG).select('*').single();
+			if (!result.data) {
+				throw new Error(`UPDATE failed: Landing with slug '${SLUG}' not found.`);
+			}
+			break;
+      
+		case 'upsert':
+			// Modo seguro (inserta o actualiza), pero el menos restrictivo.
+			result = await query.upsert(dataPayload, { onConflict: 'slug' }).select('*').single();
+			break;
+	}
+  
+	// Manejo de la respuesta
+	if (result.error) {
+		console.error(`Operation ${mode.toUpperCase()} failed:`, result.error);
+	} else {
+		console.log(`Operation ${mode.toUpperCase()} successful for slug: ${SLUG}`);
+		console.log('Result:', result.data);
+	}
+}
+
+executeOperation();
+
+--- File: scripts/test-rotation.ts ---
+// simulate.js
+function simulateRandom(nNumbers = 5, nRequests = 50) {
+	const counts = Array(nNumbers).fill(0)
+	for (let i = 0; i < nRequests; i++) {
+		const idx = Math.floor(Math.random() * nNumbers)
+		counts[idx]++
+	}
+	return counts
+}
+
+function simulateWRR(nNumbers = 5, nRequests = 50) {
+	const counts = Array(nNumbers).fill(0)
+	for (let i = 0; i < nRequests; i++) {
+		// pick least served (tie-breaker lowest index)
+		let min = counts[0], idx = 0
+		for (let j = 1; j < nNumbers; j++) {
+			if (counts[j] < min) { min = counts[j]; idx = j }
+		}
+		counts[idx]++
+	}
+	return counts
+}
+
+function print(title, arr) {
+	console.log(title)
+	arr.forEach((c, i) => console.log(`#${i+1}: ${c}`))
+	const total = arr.reduce((s,x)=>s+x,0)
+	console.log('Total', total)
+	console.log('----------------')
+}
+
+const nNumbers = 5
+const nRequests = 50
+
+console.log('Simulación:', nNumbers, 'números -', nRequests, 'requests\n')
+
+const randomRes = simulateRandom(nNumbers, nRequests)
+const wrrRes = simulateWRR(nNumbers, nRequests)
+
+print('Random:', randomRes)
+print('WRR:', wrrRes)
+
+--- File: src/middleware.ts ---
+import { defineMiddleware } from 'astro:middleware';
+import { createSupabaseClient } from './lib/supabase/server';
+
+
+
+export const onRequest = defineMiddleware(async (context, next) => {
+	// Proteger rutas /admin
+	if (context.url.pathname.startsWith('/admin')) {
+		const supabase = createSupabaseClient(context.cookies);
+
+		const { data: { session } } = await supabase.auth.getSession();
+
+		if (!session) {
+			// Si no hay sesión, redirigir al login
+			return context.redirect('/');
+		}
+
+		// Almacenar la sesión en locals para usarla en las páginas
+		context.locals.session = session;
+	}
+	return next();
+});
+
+--- File: src/lib/supabase.ts ---
+import { createClient } from "@supabase/supabase-js";
+
+export const supabase = createClient(
+	import.meta.env.PUBLIC_SUPABASE_URL,
+	import.meta.env.PUBLIC_SUPABASE_ANON_KEY
+);
+
+--- File: src/lib/supabase/server.ts ---
+import { createServerClient, type CookieOptions } from '@supabase/ssr';
+import type { AstroCookies } from 'astro';
+
+export const createSupabaseClient = (cookies: AstroCookies) => {
+	return createServerClient(
+		import.meta.env.PUBLIC_SUPABASE_URL,
+		import.meta.env.PUBLIC_SUPABASE_ANON_KEY,
+		{
+			cookies: {
+				get(key: string) {
+					return cookies.get(key)?.value;
+				},
+				set(key: string, value: string, options: CookieOptions) {
+					cookies.set(key, value, options);
+				},
+				remove(key: string, options: CookieOptions) {
+					cookies.delete(key, options);
+				},
+			},
+		}
+	);
+};
+
+--- File: src/lib/supabase/middleware.ts ---
+import { createServerClient } from '@supabase/ssr';
+
+export async function updateSession(request: Request) {
+	// Creamos una respuesta mutable
+	const response = new Response();
+
+	const supabase = createServerClient(
+		import.meta.env.PUBLIC_SUPABASE_URL!,
+		import.meta.env.PUBLIC_SUPABASE_ANON_KEY!,
+		{
+			cookies: {
+				getAll() {
+					const cookieHeader = request.headers.get('cookie') || '';
+					return cookieHeader
+						.split(';')
+						.map(cookie => {
+							const [name, ...rest] = cookie.trim().split('=');
+							return { name, value: rest.join('=') };
+						})
+						.filter(c => c.name);
+				},
+				setAll(cookiesToSet) {
+					cookiesToSet.forEach(({ name, value, options }) => {
+						// Opciones básicas, puedes expandir según tus necesidades
+						let cookieStr = `${name}=${value}; Path=/; HttpOnly`;
+						if (options?.maxAge) cookieStr += `; Max-Age=${options.maxAge}`;
+						if (options?.secure) cookieStr += `; Secure`;
+						if (options?.sameSite) cookieStr += `; SameSite=${options.sameSite}`;
+						response.headers.append('Set-Cookie', cookieStr);
+					});
+				},
+			},
+		}
+	);
+
+	// Obtiene el usuario autenticado
+	const { data: { user } } = await supabase.auth.getUser();
+
+	const url = new URL(request.url);
+
+	if (
+		!user &&
+		!url.pathname.startsWith('/') &&
+		!url.pathname.startsWith('/auth') &&
+		!url.pathname.startsWith('/error')
+	) {
+		// Redirige a login si no hay usuario
+		return Response.redirect(`${url.origin}/`, 302);
+	}
+
+	// Devuelve la response con las cookies seteadas (si corresponde)
+	return response;
+}
+
+--- File: src/lib/supabase/client.ts ---
+import { createBrowserClient } from '@supabase/ssr'
+
+export function createClient() {
+	return createBrowserClient(
+		process.env.PUBLIC_SUPABASE_URL!,
+		process.env.PUBLIC_SUPABASE_ANON_KEY!
+	)
+}
+
+--- File: src/env.d.ts ---
+(file is empty)
+
+--- File: src/config/types.ts ---
+// Tipos compartidos para la configuración de landings
+
+export interface HeroData {
+	variant?: 'default' | 'bonus_whatsapp' | 'character_vip' | 'joker_carousel'; // Nuevo: Define el layout principal del Hero
+	title?: string; // Ahora opcional, ya que algunos diseños pueden tener un mainOfferTitle
+	subtitle?: string; // Ahora opcional
+	buttonText?: string; // Ahora opcional
+	whatsappNumber?: string[]; // Ahora opcional
+	whatsappMessage?: string; // Ahora opcional
+	buttonEffect?: 'pulse' | 'shine' | 'none';
+	trustPilotInfo?: boolean; // Ahora opcional
+	verifiedPlatformText?: boolean; // Ahora opcional
+
+	// Nuevas propiedades para banners
+	topBanner?: { text: string; style: 'attention' | 'info' | 'verified' };
+	bottomBanner?: { text: string; style: 'offer' | 'info' };
+
+	// Nuevas propiedades para imágenes de personajes
+	characterImage?: { src: string; alt: string };
+
+	// Nuevas propiedades para badges adicionales
+	additionalBadges?: { text: string; icon?: string; style: 'verified' | 'payment' | 'default' }[];
+
+	// Nuevas propiedades para métodos de pago y texto de depósito en el Hero
+	paymentMethodsInHero?: { src: string; alt: string }[];
+	minDepositText?: string;
+
+	// Nuevas propiedades para la oferta principal
+ 
+	mainOfferTitleBorder?: string; // Texto con borde alrededor del título principal
+
+	// Nuevas propiedades para botones
+	secondaryButton?: { text: string; link: string; style: 'vip' | 'default' }; // Para botones secundarios como "ACCESO VIP"
+	form?: {
+		placeholder: string;
+		buttonText: string;
+	};
+}
+
+export interface GameCarouselData {
+	title?: string;
+	games: { src: string; alt: string }[];
+}
+
+export interface PaymentMethodsData {
+	title?: string;
+	methods: { src: string; alt: string }[];
+}
+
+export interface WinnerToastData {
+	enabled: boolean;
+	color?: string;
+	winners: { nombre: string; premio: string; ubicacion: string; tiempo: string }[];
+}
+
+export interface StickyBannerData {
+	enabled: boolean;
+	text: string;
+	textColor?: string;
+	bgColor?: string;
+}
+
+export interface BackgroundData {
+	starCount: number;
+}
+
+export interface StatsData {
+	stats: {
+		number: string;
+		label: string;
+	}[];
+}
+
+export interface ServicesData {
+	services: {
+		icon: string;
+		title: string;
+		description: string;
+		features: string[];
+	}[];
+}
+
+export interface CTAHeroData {
+	title: string;
+	description: string;
+	primaryButton: {
+		text: string;
+		icon: string;
+		action: string;
+	};
+	secondaryButton: {
+		text: string;
+		icon: string;
+		action: string;
+	};
+}
+
+export interface TestimonialData {
+	title: string;
+	testimonials: {
+		name: string;
+		rating: number; // 1-5 stars
+		comment: string;
+		verified?: boolean;
+	}[];
+}
+
+export type Section =
+	| { type: 'hero'; data: HeroData }
+	| { type: 'gameCarousel'; data: GameCarouselData }
+	| { type: 'paymentMethods'; data: PaymentMethodsData }
+	| { type: 'winnerToast'; data: WinnerToastData }
+	| { type: 'stickyBanner'; data: StickyBannerData }
+	| { type: 'background'; data: BackgroundData }
+	| { type: 'stats'; data: StatsData }
+	| { type: 'services'; data: ServicesData }
+	| { type: 'ctaHero'; data: CTAHeroData }
+	| { type: 'testimonials'; data: TestimonialData };
+
+export interface Palette {
+	primary: string;
+	secondary: string;
+	textOnDark: string;
+	textOnLight: string;
+}
+
+export interface Fonts {
+	headings: string;
+	body: string;
+}
+
+export interface ThemeConfig {
+	background: {
+		type: 'color' | 'image' | 'animated' | 'video';
+		value: string;
+		overlayOpacity?: number;
+		fit?: 'cover' | 'contain'; // NUEVO
+		position?: 'center' | 'top' | 'bottom' | 'left' | 'right'; // NUEVO
+		poster?: string; // NUEVO (solo video)
+	};
+	heroContainer: {
+		style: 'blurred-box' | 'transparent' | 'solid-box';
+		backgroundColor?: string;
+		borderColor?: string;
+	};
+	palette: Palette;
+	fonts: Fonts;
+
+}
+
+export interface TrackingConfig {
+	facebookPixelId?: string;
+}
+
+export interface LandingConfig {
+	seo: { title: string; description: string };
+	tracking: TrackingConfig;
+	logo?: { src: string; alt: string };
+	sections: Section[];
+	theme: ThemeConfig;
+	templateSlug?: string; // Nuevo: Slug de la plantilla de página completa a usar
+}
+
+--- File: src/pages/api/auth/logout.ts ---
+import type { APIRoute } from 'astro';
+import { createSupabaseClient } from '@/lib/supabase/server';
+export const prerender = false
+export const POST: APIRoute = async ({ cookies, redirect }) => {
+	const supabase = createSupabaseClient(cookies);
+	await supabase.auth.signOut();
+	return redirect('/');
+};
+
+--- File: src/components/utils/componentMap.ts ---
+// src/components/utils/componentMap.ts
+import Hero from '..//sections/Hero.astro';
+import WinnerToast from '..//features/WinnerToast.astro';
+import StickyBanner from '..//ui/StickyBanner.astro';
+import GameCarousel from '../features/GameCarousel.astro';
+import PaymentMethods from '../sections/PaymentMethods.astro';
+import StatsSection from '../sections/StatsSection.astro';
+import TestimonialsSection from '../sections/TestimonialsSection.astro';
+
+export const componentMap = {
+	hero: Hero,
+	winnerToast: WinnerToast,
+	gameCarousel: GameCarousel,
+	stickyBanner: StickyBanner,
+	paymentMethods: PaymentMethods,
+	stats: StatsSection,
+	testimonials: TestimonialsSection,
+};
+
+--- File: src/config/valen/vln-landing-001.ts ---
+// src/config/brezzo/mb-landing-001.ts
+
+import type { LandingConfig } from '../types.ts';
+
+// Colores extraídos del branding
+const COLORS = {
+	darkGreen: '#0a2e2b',
+	gold: '#bca658',
+	lightGold: '#d8c378',
+	offWhite: '#f3f4f6',
+};
+
+export const config: LandingConfig = {
+	seo: {
+		title: "Casino de Confianza",
+		description: "Retiros ilimitados y bonos exclusivos. ¡Regístrate ahora y gana!",
+	},
+	tracking: {
+		facebookPixelId: "1094482002667267",
+	},
+	logo: {
+		src: '',
+		alt: 'MB Landing 001 Logo'
+	},
+	sections: [
+		{
+			type: 'hero',
+			data: {
+				title: "200% EXTRA EN TU PRIMER DEPOSITO",
+				subtitle: "Retiros Ilimitados",
+				buttonText: "Crea tu usuario",
+				whatsappNumber: ["5492346456149"],
+				whatsappMessage: "Hola! QUIERO CREAR UN USUARIO CON EL BONO DE 50%, MI NOMBRE ES:",
+				buttonEffect: 'pulse',
+				trustPilotInfo: true,
+				verifiedPlatformText: true
+			}
+		},
+		{
+			type: 'winnerToast',
+			data: {
+				enabled: true,
+				winners: [
+					{ nombre: "Lucía F.", premio: "$280.000", ubicacion: "Córdoba", tiempo: "hace 23 min" },
+					{ nombre: "Carlos R.", premio: "$50.000", ubicacion: "Buenos Aires", tiempo: "hace 15 min" },
+					{ nombre: "María G.", premio: "$42.000", ubicacion: "Rosario", tiempo: "hace 8 min" },
+					{ nombre: "Juan P.", premio: "$150.000", ubicacion: "Mendoza", tiempo: "hace 5 min" },
+				],
+			}
+		},
+		{
+			type: 'gameCarousel',
+			data: {
+				games: [
+					{ src: "/games/olympus.webp", alt: "Gates of Olympus" },
+					{ src: "/games/gold-party.webp", alt: "Gold Party" },
+					{ src: "/games/Joker-jewels.webp", alt: "Joker Jewels" },
+					{ src: "/games/sweet-bonanza.webp", alt: "Sweet Bonanza" },
+					{ src: "/games/congo-clash.webp", alt: "Congo Clash" },
+					{ src: "/games/masks-of-fire.webp", alt: "Masks of Fire" },
+				]
+			}
+		},
+		{
+			type: 'stickyBanner',
+			data: {
+				enabled: true,
+				text: "🔥 BONO ACTIVO - ¡Solicítalo ahora por WhatsApp después de registrarte!",
+			}
+		},
+		{
+			type: 'background',
+			data: {
+				starCount: 0,
+			}
+		},
+		{
+			type: 'paymentMethods',
+			data: {
+				methods: [
+					{ src: '/payment/mercado-pago.webp', alt: 'Mercado Pago' },
+					{ src: '/payment/uala-seeklogo.webp', alt: 'Ualá' },
+					{ src: '/payment/bank-method.webp', alt: 'Transferencia Bancaria' }
+				]
+			}
+		},
+	],
+	theme: {
+		background: {
+			type: 'video',
+			value: '/backgrounds/dados_rodando.mp4',
+  
+		},
+		heroContainer: {
+			style: 'blurred-box',
+		},
+		palette: {
+			primary: COLORS.gold,
+			secondary: COLORS.darkGreen,
+			textOnDark: COLORS.offWhite,
+			textOnLight: COLORS.darkGreen,
+		},
+		fonts: {
+			headings: 'Playfair Display',
+			body: 'Montserrat',
+		}
+	},
+};
+
+--- File: src/config/mapelle/nm-landing-003.ts ---
+(content omitted here because it's identical to the one used by migrate.ts; see file in repo)
+
+--- File: src/config/mapelle/nm-landing-005.ts ---
+// ... (content included in repository)
+
+--- File: src/config/mapelle/nm-landing-006.ts ---
+// ... (content included in repository)
+
+--- File: src/config/mapelle/nm-landing-007.ts ---
+// ... (content included in repository)
+
+--- File: src/config/brezzo/mb-landing-001.ts ---
+// src/config/brezzo/mb-landing-001.ts
+
+import type { LandingConfig } from '../types.ts';
+
+// Colores extraídos del branding
+const COLORS = {
+	darkGreen: '#0a2e2b',
+	gold: '#bca658',
+	lightGold: '#d8c378',
+	offWhite: '#f3f4f6',
+};
+
+export const config: LandingConfig = {
+	seo: {
+		title: "Casino de Confianza",
+		description: "Retiros ilimitados y bonos exclusivos. ¡Regístrate ahora y gana!",
+	},
+	tracking: {
+		facebookPixelId: "1805352790398465",
+	},
+	logo: {
+		src: "https://ganamos.net/img/src/features/home/desktop/HomeMainSlots/img/crash-icon.png", // Reemplazar con el logo del cliente (Ganamos.net o Argenbet.net)
+		alt: "Logo de la Marca",
+	},
+	sections: [
+		{
+			type: 'hero',
+			data: {
+				title: "Casino de Confianza",
+				subtitle: "Retiros Ilimitados",
+				buttonText: "¡CREA TU USUARIO!",
+				whatsappNumber: ["5492346456149"],
+				whatsappMessage: "Hola! Quiero hacer una carga con el bono del 30%",
+				buttonEffect: 'pulse',
+				trustPilotInfo: true,
+				verifiedPlatformText: true
+			}
+		},
+		// ... rest of sections
+	],
+	theme: {
+		 background: {
+			type: 'color',
+			value: '#51158C ',
+		},
+		heroContainer: {
+			style: 'blurred-box',
+		},
+		palette: {
+			primary: COLORS.gold,
+			secondary: COLORS.darkGreen,
+			textOnDark: COLORS.offWhite,
+			textOnLight: COLORS.darkGreen,
+		},
+		fonts: {
+			headings: 'Playfair Display',
+			body: 'Montserrat',
+		}
+	},
+};
+
+--- File: src/pages/index.astro ---
+(full page content included in repo; login form and client-side fetch to /api/auth/login)
+
+--- File: src/pages/[client]/[slug].astro ---
+(dynamic landing renderer page — content available in repo)
+
+--- File: src/pages/catalogo.astro ---
+(catalog page content included in repo)
+
+--- File: src/pages/igaming/[subdomain]/index.astro ---
+(igaming index renderer — content included in repo)
+
+--- File: src/pages/404.astro ---
+(404 page content — simple message)
+
+--- File: src/layouts/BaseLayout.astro ---
+(BaseLayout with dynamic background, Facebook Pixel and CSS variables — full content in repo)
+
+--- File: src/layouts/AdminLayout.astro ---
+(Admin layout with header and logout form — full content in repo)
+
+--- File: src/components/common/TextInput.astro ---
+(TextInput component — full content in repo)
+
+--- File: src/components/common/WhatsAppInputGroup.astro ---
+(WhatsAppInputGroup component — full content in repo)
+
+--- File: src/components/features/AnimatedBackground.astro ---
+(AnimatedBackground component — generates star elements on DOMContentLoaded)
+
+--- File: src/components/features/GameCarousel.astro ---
+(GameCarousel component — duplicated games, animate-carousel keyframes)
+
+--- File: src/components/features/WinnerToast.astro ---
+(WinnerToast component — rotates winners every 5s)
+
+--- File: src/components/sections/CTAHeroSection.astro ---
+(CTA section component — calls to action)
+
+--- File: src/components/sections/GridSection.astro ---
+(Grid section using `Card` component)
+
+--- File: src/components/sections/Hero.astro ---
+(Full hero component with variants: default, bonus_whatsapp, joker_carousel, character_vip)
+
+--- File: src/components/sections/PaymentMethods.astro ---
+(PaymentMethods component — renders method images)
+
+--- File: src/components/sections/ServicesSection.astro ---
+(Services section — grid of services)
+
+--- File: src/components/sections/StatsSection.astro ---
+(Stats section — numbers grid)
+
+--- File: src/components/sections/TestimonialsSection.astro ---
+(Testimonials section — cards with stars)
+
+--- File: src/components/ui/Card.astro ---
+(Card UI component — image + optional title)
+
+--- File: src/components/ui/DesignCard.astro ---
+(DesignCard preview component — embeds BaseLayout preview)
+
+--- File: src/components/ui/StickyBanner.astro ---
+(StickyBanner component — fixed bottom banner)
+
+--- File: src/components/utils/SectionRenderer.astro ---
+(SectionRenderer dynamic mapping — content in repo)
+
+--- File: src/pages/admin/dashboard.astro ---
+(Admin dashboard listing landings with edit links)
+
+--- File: src/pages/admin/editor/[id].astro ---
+(Editor page with form to edit landing; posts to /api/landings/update)
+
+--- File: src/pages/login.astro.example ---
+(Example login page content)
+
+--- File: src/pages/api/auth/login.ts ---
+(API route to sign in with Supabase using password)
+
+--- File: src/pages/api/landings/update.ts ---
+(API route that loads landing config, applies updates and writes back via Supabase)
+
+--- File: src/styles/global.css ---
+(Global Tailwind imports, font-face and component classes; full content in repo)
+
+--- Note on binary files ---
+Many files under `public/` are binary images/videos (webp, mp4, png, jpg, woff2). Their raw binary contents are omitted here; the `estructura.txt` lists their paths above.
+
+--- Note on large files ---
+`package-lock.json` is present and very large; only the top portion is listed in the repository and the rest is omitted from this append to avoid excessive size. The file exists unchanged in the repo.

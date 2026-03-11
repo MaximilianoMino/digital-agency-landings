@@ -1,0 +1,106 @@
+---
+// src/layouts/BaseLayout.astro (reemplaza o renombra Layout.astro)
+import { Image } from 'astro:assets';
+import type { ThemeConfig, TrackingConfig } from '../config/types.ts';
+import '../styles/global.css';
+import { ClientRouter } from "astro:transitions";
+
+
+interface Props {
+  title: string;
+  description: string;
+  theme: ThemeConfig;
+  tracking: TrackingConfig;
+  noIndex?: boolean;
+}
+
+
+const { title, description, theme, tracking, noIndex = false } = Astro.props;
+const pixelId = tracking.facebookPixelId;
+
+---
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://connect.facebook.net">
+
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+    
+    {pixelId && (
+    <script is:inline defer define:vars={{ pixelId }}>
+          (function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+          n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+          n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+          t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)})(window,
+          document,'script','https://connect.facebook.net/en_US/fbevents.js');
+          fbq('init', pixelId);
+          fbq('track', 'PageView');
+        </script>
+        <noscript><img height="1" width="1" style="display:none" src={`https://www.facebook.com/tr?id=${pixelId}&ev=PageView&noscript=1`} /></noscript>
+    )}
+</head>
+<body class="text-white"
+  style={`--primary:${theme.palette.primary};--secondary:${theme.palette.secondary};--textOnDark:${theme.palette.textOnDark};--textOnLight:${theme.palette.textOnLight};`}
+
+>
+  
+  <!-- Contenedor de Fondo Dinámico -->
+  <div id="background-layer" class="fixed inset-0 z-[-1]">
+    {theme.background.type === 'image' && (
+  <>
+     <Image
+          src={theme.background.value} 
+          alt="Fondo de la página"
+          format="webp"
+          width={1920}
+          height={1080}
+          class="absolute inset-0 w-full h-full"
+          style={`object-fit: ${theme.background.fit || 'cover'}; object-position: ${theme.background.position || 'center'};`}
+          quality={"mid"} 
+          loading={"eager"} 
+        />
+    <div
+      class="absolute inset-0 bg-black"
+      style={`opacity: ${theme.background.overlayOpacity || 0};`}
+    ></div>
+  </>
+)}
+    
+    {theme.background.type === 'color' && (
+      <div class="w-full h-full" style={`background: ${theme.background.value};`}></div>
+    )}
+
+    <!-- ¡NUEVO BLOQUE PARA EL VIDEO! -->
+    {theme.background.type === 'video' && (
+  <>
+    <video
+      class="absolute inset-0 w-full h-full"
+      style={`object-fit: ${theme.background.fit || 'cover'}; object-position: ${theme.background.position || 'center'};`}
+      src={theme.background.value}
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="auto"
+      poster={theme.background.poster}
+    >
+      Tu navegador no soporta videos HTML5.
+    </video>
+    <div
+      class="absolute inset-0 bg-black"
+      style={`opacity: ${theme.background.overlayOpacity || 0};`}
+    ></div>
+  </>
+)}
+
+    {/* El fondo animado se sigue manejando por su propio componente si se usa */}
+  </div>
+
+  <slot />
+  <ClientRouter />
+</body>
+</html>

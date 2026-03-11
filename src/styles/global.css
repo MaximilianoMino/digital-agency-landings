@@ -1,0 +1,38 @@
+/* 
+  Añade esta línea al principio. Asume que estás importando la fuente en tu layout principal,
+  por ejemplo, desde Google Fonts en el <head>.
+*/
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('/fonts/poppins-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap; /* Crucial para el rendimiento */
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/*
+  Porqué: Creamos clases de componentes reutilizables. Esto mantiene nuestro HTML limpio
+  y nos permite cambiar el estilo de todos los botones desde un solo lugar.
+*/
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-lg font-semibold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-surface-bg;
+  }
+  .btn-primary {
+    @apply btn bg-primary-cta text-black hover:bg-primary-cta-hover focus:ring-primary-cta;
+  }
+  .btn-secondary {
+    @apply btn bg-secondary-cta text-white hover:bg-secondary-cta-hover focus:ring-secondary-cta;
+  }
+  .btn-disabled {
+    /* Porqué: El estado 'disabled' es un requerimiento funcional, no solo estético. */
+    @apply btn bg-gray-600 text-gray-400 cursor-not-allowed;
+  }
+}
+

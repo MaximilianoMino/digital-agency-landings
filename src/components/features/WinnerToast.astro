@@ -1,0 +1,86 @@
+---
+// src/components/features/WinnerToast.astro
+interface Winner {
+  nombre: string;
+  premio: string;
+  ubicacion: string;
+  tiempo: string;
+}
+
+interface Props {
+  winners: Winner[];
+  color?: string;
+}
+
+const { winners, color } = Astro.props;
+---
+
+<div
+  id="ganador-notificacion"
+  <div
+  id="ganador-notificacion"
+  class:list={[
+    color ? `bg-${color}` : "bg-transparent",
+    "fixed flex justify-center w-[80%] sm:w-[450px] top-2 left-1/2 transform -translate-x-1/2 bg-white/10 backdrop-blur-sm text-white p-2 rounded-lg shadow-xl items-center space-x-3 text-sm z-50 transition-opacity duration-500 opacity-0 border border-gray-400/70",
+  ]}
+>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    class="w-10 h-10 text-yellow-400 shrink-0"
+    fill="currentColor"
+    viewBox="0 0 24 24"
+  >
+    <path
+      d="M17 21v-2.071A7.001 7.001 0 0 0 12 5a7.001 7.001 0 0 0-5 13.929V21H4a1 1 0 1 0 0 2h16a1 1 0 1 0 0-2h-3zm-5-2a5 5 0 0 1-5-5c0-2.757 2.243-5 5-5s5 2.243 5 5a5 5 0 0 1-5 5zm7-13h-2V4a1 1 0 1 0-2 0v2H6V4a1 1 0 1 0-2 0v2H2a1 1 0 1 0 0 2h2v2a1 1 0 1 0 2 0V8h8v2a1 1 0 1 0 2 0V8h2a1 1 0 1 0 0-2z"
+    ></path>
+  </svg>
+  <div>
+    <p class="font-semibold">
+      <span id="ganador-nombre"></span>
+      <span id="ganador-premio" class="text-yellow-400"></span>
+    </p>
+    <p id="ganador-ubicacion" class="text-gray-200 text-xs"></p>
+  </div>
+</div>
+
+<script define:vars={{ winners }}>
+  document.addEventListener("DOMContentLoaded", () => {
+    const notificacionEl = document.getElementById("ganador-notificacion");
+    const nombreEl = document.getElementById("ganador-nombre");
+    const premioEl = document.getElementById("ganador-premio");
+    const ubicacionEl = document.getElementById("ganador-ubicacion");
+
+    if (
+      !notificacionEl ||
+      !nombreEl ||
+      !premioEl ||
+      !ubicacionEl ||
+      winners.length === 0
+    ) {
+      return;
+    }
+
+    let currentIndex = 0;
+
+    function showNextWinner() {
+      // Fade out
+      notificacionEl.style.opacity = "0";
+
+      setTimeout(() => {
+        const winner = winners[currentIndex];
+        nombreEl.textContent = winner.nombre;
+        premioEl.textContent = `🎁 Ganador de ${winner.premio}`;
+        ubicacionEl.textContent = `📍 Desde ${winner.ubicacion} • ${winner.tiempo}`;
+
+        // Fade in
+        notificacionEl.style.opacity = "1";
+
+        currentIndex = (currentIndex + 1) % winners.length;
+      }, 500); // Wait for fade out to complete
+    }
+
+    // Show the first winner immediately and then set an interval
+    showNextWinner();
+    setInterval(showNextWinner, 5000); // Change winner every 5 seconds
+  });
+</script>

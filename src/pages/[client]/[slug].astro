@@ -1,0 +1,52 @@
+---
+import { createClient } from "@supabase/supabase-js";
+import type { LandingConfig } from "../../config/types"; // Reutiliza tus tipos existentes
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SectionRenderer from "../../components/utils/SectionRenderer.astro";
+
+export const prerender = false;
+
+// 1. Obtener parámetros de la URL
+const { client, slug } = Astro.params;
+
+// 2. Conectar a Supabase (usa las variables de entorno públicas)
+const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL;
+const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
+const supabase = createClient(supabaseUrl, supabaseAnonKey);
+
+// 3. Consultar la base de datos
+// Esta es una operación asíncrona que ocurre en el servidor
+const { data, error } = await supabase
+  .from("landings")
+  .select("config")
+  .eq("client_slug", client)
+  .eq("slug", slug)
+  .single(); // .single() es crucial, espera un único resultado o error
+
+// 4. Manejo de errores
+if (error || !data) {
+  // Si la landing no existe, devuelve un 404
+  return Astro.redirect("/404");
+}
+
+// 5. Extraer y tipar la configuración
+const config = data.config as LandingConfig; // Forzamos el tipado usando nuestra interfaz
+---
+
+<!-- 6. Renderizar la página con los datos obtenidos -->
+<BaseLayout
+  title={config.seo.title}
+  description={config.seo.description}
+  theme={config.theme}
+  tracking={config.tracking}
+>
+  <!-- Aquí es donde tu arquitectura de componentes brilla -->
+  <!-- No necesitas cambiar nada en tus componentes si están bien hechos -->
+  <SectionRenderer
+    sections={config.sections}
+    theme={config.theme}
+    logo={config.logo}
+    slug={slug}
+    client_slug={client}
+  />
+</BaseLayout>

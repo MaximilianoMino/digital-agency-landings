@@ -1,0 +1,36 @@
+---
+// src/components/sections/PaymentMethods.astro
+import { Image } from "astro:assets";
+
+interface Props {
+  data: {
+    methods: { src: string; alt: string }[];
+  };
+}
+const { data } = Astro.props;
+---
+
+<section class="w-full max-w-4xl mx-auto py-8 mb-20 px-4 text-center">
+  <h2 class="text-2xl font-bold text-white mb-6">
+    Aceptamos todos los medios de pago
+  </h2>
+  <div class="flex flex-wrap justify-center items-center gap-6 md:gap-10">
+    {
+      data?.methods?.map((method) => (
+        <div class="flex flex-col items-center gap-2 text-gray-300">
+          <div class="p-3 bg-white/10 rounded-full">
+            <Image
+              class="w-10 h-10 sm:w-12 sm:h-12 object-contain"
+              src={method.src}
+              alt={method.alt}
+              width={48}
+              height={48}
+              format="webp"
+              quality={80}
+            />
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>

@@ -1,0 +1,8 @@
+import type { APIRoute } from 'astro';
+import { createSupabaseClient } from '@/lib/supabase/server';
+export const prerender = false
+export const POST: APIRoute = async ({ cookies, redirect }) => {
+  const supabase = createSupabaseClient(cookies);
+  await supabase.auth.signOut();
+  return redirect('/');
+};

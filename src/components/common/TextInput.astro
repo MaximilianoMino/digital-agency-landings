@@ -1,0 +1,36 @@
+---
+interface Props {
+  label: string | HTMLElement;
+  name: string; // El path del dato, ej: "hero.title"
+  value?: string;
+  type?: "text" | "email" | "tel" | "number";
+  placeholder?: string;
+  required?: boolean;
+}
+
+const {
+  label,
+  name,
+  value = "",
+  type = "text",
+  required = false,
+  placeholder = "",
+} = Astro.props;
+// Generamos un ID único para el input para enlazarlo con la label
+const id = `input-${name}`;
+---
+
+<div class="mb-4">
+  <label for={id} class="block mb-2 text-sm font-medium text-gray-300">
+    {label}
+  </label>
+  <input
+    type={type}
+    id={id}
+    name={name}
+    value={value}
+    placeholder={placeholder}
+    required={required}
+    class="w-full bg-gray-700 border-gray-600 rounded-lg text-white placeholder-gray-400 focus:ring-yellow-500 focus:border-yellow-500"
+  />
+</div>

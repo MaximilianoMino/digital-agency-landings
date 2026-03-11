@@ -1,0 +1,43 @@
+---
+import type { TestimonialData } from "../../config/types";
+import { StarIcon, CheckCircleIcon } from "@heroicons/react/24/solid";
+
+interface Props {
+  data: TestimonialData;
+}
+
+const { data } = Astro.props;
+---
+
+<section class="py-12 bg-dark-blue text-white">
+  <div class="container mx-auto px-4">
+    <h2 class="text-4xl font-bold text-center mb-10 text-primary">
+      {data.title}
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {
+        data.testimonials.map((testimonial) => (
+          <div class="bg-blue-900 p-6 rounded-lg shadow-lg flex flex-col">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-xl font-bold text-dark-blue mr-4">
+                {testimonial.name.charAt(0)}
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold">{testimonial.name}</h3>
+                <div class="flex items-center">
+                  {[...Array(testimonial.rating)].map((_, i) => (
+                    <StarIcon class="h-5 w-5 text-yellow-400" />
+                  ))}
+                  {testimonial.verified && (
+                    <CheckCircleIcon class="h-5 w-5 text-green-500 ml-2" />
+                  )}
+                </div>
+              </div>
+            </div>
+            <p class="text-gray-300 flex-grow">"{testimonial.comment}"</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

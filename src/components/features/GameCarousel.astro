@@ -1,0 +1,59 @@
+---
+// src/components/features/GameCarousel.astro
+import { Image } from "astro:assets";
+
+interface Game {
+  src: string;
+  alt: string;
+}
+
+interface Props {
+  games: Game[];
+}
+
+const { games } = Astro.props;
+
+// Duplicamos la lista de juegos para crear un bucle infinito y suave
+const duplicatedGames = [...games, ...games, ...games];
+---
+
+<div
+  class="my-12 w-full py-4 bg-black/30 backdrop-blur-sm z-10 overflow-hidden"
+>
+  <div class="w-full h-full flex flex-col space-y-4 items-center">
+    <p class="text-white text-center text-lg font-sans">
+      Descubri nuestros juegos favoritos
+    </p>
+    <div
+      class="flex space-x-4 px-4 h-full items-center animate-carousel whitespace-nowrap"
+    >
+      {
+        duplicatedGames.map((game) => (
+          <Image
+            src={game.src}
+            alt={game.alt}
+            width={100}
+            height={100}
+            format="webp"
+            quality={80}
+            class="rounded-lg h-16 w-16 md:h-24 md:w-24 object-cover transition-transform duration-300 hover:scale-110 hover:-rotate-6 hover:z-20 hover:shadow-xl"
+          />
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<style>
+  @keyframes carousel {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-33.33%); /* Se ajusta a la triple lista */
+    }
+  }
+  .animate-carousel {
+    animation: carousel 40s linear infinite;
+  }
+</style>

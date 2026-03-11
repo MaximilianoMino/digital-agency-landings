@@ -1,0 +1,16 @@
+---
+import type { StickyBannerData } from "src/config/types";
+
+// src/components/ui/StickyBanner.astro
+interface Props {
+  data: StickyBannerData;
+}
+const { data } = Astro.props;
+---
+
+<div
+  class={`fixed bottom-0 left-0 right-0 ${data.bgColor || "bg-yellow-400"} ${data.textColor || "text-black"} text-center p-3 font-bold text-sm md:text-base z-20`}
+>
+  <!-- Usamos set:html para poder incluir emojis o <strong> si fuera necesario desde la config -->
+  <p set:html={data.text} />
+</div>

@@ -1,0 +1,59 @@
+---
+import type { LandingConfig } from "../../config/types";
+import SectionRenderer from "../utils/SectionRenderer.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+interface Props {
+  design: {
+    slug: string;
+    config: LandingConfig;
+  };
+}
+
+const { design } = Astro.props;
+const { slug, config } = design;
+
+/*************  ✨ Windsurf Command 🌟  *************/
+const demoUrl = `${slug.replace("templates", "igaming")}`;
+console.log("🚀 ~ demoUrl:", demoUrl);
+---
+
+<div
+  class="bg-gray-900 rounded-lg shadow-lg overflow-hidden flex flex-col h-full"
+>
+  <div class="p-4 bg-gray-800 border-b border-gray-700">
+    <h3 class="text-xl font-semibold text-white text-center capitalize">
+      {slug.replace("design-", "").replace("-", " ")}
+    </h3>
+  </div>
+  <div class="relative flex-grow overflow-visible bg-gray-800">
+    <!-- Renderizar una pequeña vista previa de la landing page -->
+    <div class="inset-0 transform origin-top pointer-events-none max-h-[400px]">
+      <BaseLayout
+        title={config.seo.title}
+        description={config.seo.description}
+        theme={config.theme}
+        tracking={config.tracking}
+        noIndex={true}
+      >
+        <SectionRenderer
+          sections={config.sections}
+          theme={config.theme}
+          logo={config.logo}
+        />
+      </BaseLayout>
+    </div>
+    <div
+      class="absolute inset-0 bg-gradient-to-b from-transparent to-gray-900/80 flex items-end justify-center p-4"
+    >
+      <a
+        href={demoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="bg-primary hover:bg-primary-dark text-white font-bold py-2 px-4 rounded-full transition-colors duration-300"
+      >
+        Ver Demo
+      </a>
+    </div>
+  </div>
+</div>
