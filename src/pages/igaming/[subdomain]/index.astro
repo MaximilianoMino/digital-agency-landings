@@ -21,6 +21,7 @@ import { config as designJokerCarouselConfig } from "../../../config/templates/d
 import { config as designTrustbetConfig } from "../../../config/templates/design-trustbet";
 import { config as designCasinoproConfig } from "../../../config/templates/design-casinopro";
 import { config as designGanamosBetConfig } from "../../../config/templates/design-ganamos-net";
+import { config as designCasinoNeonConfig } from "../../../config/templates/design-casino-neon";
 import { config as agusConfig } from "../../../config/democlient/agus";
 
 //Nuevo
@@ -43,6 +44,7 @@ export async function getStaticPaths() {
     { params: { subdomain: "design-trustbet" } },
     { params: { subdomain: "design-casinopro" } },
     { params: { subdomain: "design-ganamos-net" } },
+    { params: { subdomain: "design-casino-neon" } },
     { params: { subdomain: "agus" } },
 
     //Nuevo
@@ -63,6 +65,7 @@ const configs = {
   "design-trustbet": designTrustbetConfig,
   "design-casinopro": designCasinoproConfig,
   "design-ganamos-net": designGanamosBetConfig,
+  "design-casino-neon": designCasinoNeonConfig,
   agus: agusConfig,
 
   //vln-landing-001": vlnLanding001Config,

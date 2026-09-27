@@ -1,6 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 import type { HeroData } from "../../config/types"; // Importar la interfaz HeroData
+import { Image } from "astro:assets";
 
 interface Props extends HeroData {
   containerStyle?: {
@@ -23,6 +24,7 @@ const {
   title,
   titleClassName = "",
   subtitle,
+  subtitleClassName = "",
   buttonText,
   whatsappMessage,
   buttonEffect = "pulse",
@@ -36,6 +38,7 @@ const {
   minDepositText,
   mainOfferTitleBorder = "", // Nueva propiedad para el borde del título principal
   secondaryButton,
+  buttonStyle,
   pixelEventData = {
     content_name: "WhatsApp Click",
     content_category: "Engagement",
@@ -45,6 +48,7 @@ const {
   logo,
   slug,
   client_slug,
+  casinoNeon,
 } = Astro.props;
 
 const whatsappMessageEncoded = whatsappMessage
@@ -77,16 +81,29 @@ const getBannerClasses = (style: "attention" | "info" | "offer") => {
 };
 ---
 
+{
+  logo && logo.src && (
+    <div class="w-full flex justify-center my-0 mb-6">
+      <Image
+        width={2000}
+        height={1000}
+        src={logo.src}
+        alt={logo.alt}
+        class="w-80 md:w-80 object-fill"
+      />
+    </div>
+  )
+}
 <div
   class:list={[
-    "main-container w-[95%] md:max-w-md mx-auto p-4 md:p-8 text-center space-y-6 flex flex-col items-center justify-center",
+    "main-container py-20 w-[95%] md:max-w-md mx-auto p-4 md:p-8 text-center space-y-8 flex flex-col items-center justify-center",
     {
       "bg-[rgba(22,12,51,0.6)] border border-white/10 rounded-3xl backdrop-blur-lg":
         containerStyle.style === "blurred-box",
     },
     { "bg-transparent border-none": containerStyle.style === "transparent" },
     {
-      "bg-gray-900 border border-gray-700 rounded-xl":
+      "bg-gray-900/60 border border-gray-700/25 rounded-xl":
         containerStyle.style === "solid-box",
     },
   ]}
@@ -116,7 +133,9 @@ const getBannerClasses = (style: "attention" | "info" | "offer") => {
           </h1>
         )}
         {subtitle && (
-          <p class="text-xl md:text-2xl font-medium text-white mb-6">
+          <p
+            class={`${subtitleClassName} text-xl md:text-2xl font-medium text-white mb-6`}
+          >
             {subtitle}
           </p>
         )}
@@ -127,7 +146,13 @@ const getBannerClasses = (style: "attention" | "info" | "offer") => {
               id="whatsappButton"
               href="#"
               class:list={[
-                "w-full relative overflow-hidden bg-green-500 hover:bg-green-600 text-white font-extrabold text-2xl py-6 px-6 rounded-full shadow-lg flex items-center justify-center gap-1 transition-transform duration-300 hover:scale-105 focus:outline-none",
+                "w-full relative overflow-hidden text-white font-extrabold text-2xl py-6 px-6 rounded-full shadow-lg flex items-center justify-center gap-1 transition-transform duration-300 hover:scale-105 focus:outline-none",
+                {
+                  "bg-green-500 hover:bg-green-600":
+                    buttonStyle === "green" || !buttonStyle,
+                  "bg-[linear-gradient(140deg,rgba(0,255,213,0.2),rgba(0,102,255,0.18))] border border-[rgba(0,255,213,0.35)] hover:border-[rgba(0,255,213,0.6)]":
+                    buttonStyle === "azulatino",
+                },
                 {
                   "animate-pulse-btn":
                     buttonEffect === "pulse" || buttonEffect === "pulse_shine",
@@ -142,7 +167,7 @@ const getBannerClasses = (style: "attention" | "info" | "offer") => {
               <span class="ml-2 relative z-10">
                 <Icon
                   name="logos:whatsapp-icon"
-                  class="w-6 h-6 pointer-events-none"
+                  class="w-8 h-6 pointer-events-none"
                 />
               </span>
             </a>
@@ -231,7 +256,9 @@ const getBannerClasses = (style: "attention" | "info" | "offer") => {
           </h1>
         )}
         {subtitle && (
-          <p class="text-xl md:text-2xl font-medium text-white  mb-6">
+          <p
+            class={`text-xl md:text-2xl font-medium text-white mb-6 ${subtitleClassName}`}
+          >
             {subtitle}
           </p>
         )}
@@ -242,7 +269,13 @@ const getBannerClasses = (style: "attention" | "info" | "offer") => {
               id="whatsappButton"
               href="#"
               class:list={[
-                "w-full relative overflow-hidden bg-green-500 hover:bg-green-600 text-white font-extrabold text-2xl py-6 px-6 rounded-full shadow-lg flex items-center justify-center gap-1 transition-transform duration-300 hover:scale-105 focus:outline-none",
+                "w-full relative overflow-hidden text-white font-extrabold text-2xl py-6 px-6 rounded-full shadow-lg flex items-center justify-center gap-1 transition-transform duration-300 hover:scale-105 focus:outline-none",
+                {
+                  "bg-green-500 hover:bg-green-600":
+                    buttonStyle === "green" || !buttonStyle,
+                  "bg-[linear-gradient(140deg,rgba(0,255,213,0.2),rgba(0,102,255,0.18))] border border-[rgba(0,255,213,0.35)] hover:border-[rgba(0,255,213,0.6)]":
+                    buttonStyle === "azulatino",
+                },
                 {
                   "animate-pulse-btn":
                     buttonEffect === "pulse" || buttonEffect === "pulse_shine",
@@ -329,7 +362,9 @@ const getBannerClasses = (style: "attention" | "info" | "offer") => {
           </h1>
         )}
         {subtitle && (
-          <p class="text-xl md:text-2xl font-medium text-white  mb-6">
+          <p
+            class={`text-xl md:text-2xl font-medium text-white mb-6 ${subtitleClassName}`}
+          >
             {subtitle}
           </p>
         )}
@@ -340,7 +375,13 @@ const getBannerClasses = (style: "attention" | "info" | "offer") => {
               id="whatsappButton"
               href="#"
               class:list={[
-                "w-full relative overflow-hidden bg-green-500 hover:bg-green-600 text-white font-extrabold text-2xl py-6 px-6 rounded-full shadow-lg flex items-center justify-center gap-1 transition-transform duration-300 hover:scale-105 focus:outline-none",
+                "w-full relative overflow-hidden text-white font-extrabold text-2xl py-6 px-6 rounded-full shadow-lg flex items-center justify-center gap-1 transition-transform duration-300 hover:scale-105 focus:outline-none",
+                {
+                  "bg-green-500 hover:bg-green-600":
+                    buttonStyle === "green" || !buttonStyle,
+                  "bg-[linear-gradient(140deg,rgba(0,255,213,0.2),rgba(0,102,255,0.18))] border border-[rgba(0,255,213,0.35)] hover:border-[rgba(0,255,213,0.6)]":
+                    buttonStyle === "azulatino",
+                },
                 {
                   "animate-pulse-btn":
                     buttonEffect === "pulse" || buttonEffect === "pulse_shine",
@@ -394,16 +435,6 @@ const getBannerClasses = (style: "attention" | "info" | "offer") => {
           </div>
         )}
 
-        {logo && logo.src && (
-          <div class="w-full flex justify-center my-0">
-            <img
-              src={logo.src}
-              alt={logo.alt}
-              class="w-1/2 md:w-1/3 rounded-full"
-            />
-          </div>
-        )}
-
         <div>
           {title && (
             <h1
@@ -413,7 +444,11 @@ const getBannerClasses = (style: "attention" | "info" | "offer") => {
             </h1>
           )}
           {subtitle && (
-            <p class="text-2xl font-medium text-white ">{subtitle}</p>
+            <p
+              class={`text-2xl font-medium text-white mb-6 ${subtitleClassName}`}
+            >
+              {subtitle}
+            </p>
           )}
 
           {verifiedPlatformText && (
@@ -449,7 +484,13 @@ const getBannerClasses = (style: "attention" | "info" | "offer") => {
               id="whatsappButton"
               href="#"
               class:list={[
-                "w-full relative overflow-hidden bg-green-500 hover:bg-green-600 text-white font-extrabold text-2xl py-6 px-6 rounded-full shadow-lg flex items-center justify-center gap-1 transition-transform duration-300 hover:scale-105 focus:outline-none",
+                "w-full relative overflow-hidden text-white font-extrabold text-2xl py-6 px-6 rounded-full shadow-lg flex items-center justify-center gap-1 transition-transform duration-300 hover:scale-105 focus:outline-none",
+                {
+                  "bg-green-500 hover:bg-green-600":
+                    buttonStyle === "green" || !buttonStyle,
+                  "bg-[linear-gradient(140deg,rgba(0,255,213,0.2),rgba(0,102,255,0.18))] border border-[rgba(0,255,213,0.35)] hover:border-[rgba(0,255,213,0.6)]":
+                    buttonStyle === "azulatino",
+                },
                 {
                   "animate-pulse-btn":
                     buttonEffect === "pulse" || buttonEffect === "pulse_shine",
@@ -544,6 +585,98 @@ const getBannerClasses = (style: "attention" | "info" | "offer") => {
           </div>
         )}
       </>
+    )
+  }
+
+  {
+    variant === "casino_neon" && casinoNeon && (
+      <div class="min-h-screen flex flex-col items-center justify-center px-4 py-20 relative w-full">
+        {/* Background with subtle radial gradient glow */}
+        <div class="absolute inset-0 bg-black" />
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-radial-neon pointer-events-none" />
+
+        {/* Header: Logo + Status Badge */}
+        <header class="w-full max-w-md flex flex-col items-center gap-4 mb-8 relative z-10">
+          {(casinoNeon.logo?.src || logo?.src) && (
+            <div class="flex justify-center mb-2 relative">
+              <div class="absolute inset-0 rounded-full bg-gradient-to-r from-fuchsia-500 to-violet-500 opacity-50 blur-xl -z-10" />
+              <Image
+                src={casinoNeon.logo?.src || logo?.src}
+                alt={casinoNeon.logo?.alt || logo?.alt || "Logo"}
+                width={160}
+                height={160}
+                class="w-40 h-40 rounded-full object-cover border-2 border-gradient-to-r from-fuchsia-500 to-violet-500 bg-zinc-900 shadow-[0_0_20px_rgba(217,70,239,0.6),0_0_40px_rgba(168,85,247,0.4)]"
+              />
+            </div>
+          )}
+          <div class="flex items-center gap-2 px-4 py-1.5 bg-zinc-950/60 border border-zinc-800 rounded-full text-xs font-bold text-white tracking-wide">
+            <span class="w-2.5 h-2.5 bg-emerald-400 rounded-full animate-pulse-dot shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
+            {casinoNeon.statusBadge?.text || "Atención disponible"}
+          </div>
+        </header>
+
+        {/* Hero Title - Two lines */}
+        <h1 class="text-center text-4xl md:text-5xl font-black tracking-wider uppercase leading-none mb-8 relative z-10 flex flex-col gap-1">
+          <span class="text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">{casinoNeon.titleLines?.[0] || "CREÁ TU"}</span>
+          <span class="text-gradient-neon neon-glow-fuchsia font-black tracking-widest">
+            {casinoNeon.titleLines?.[1] || "USUARIO"}
+          </span>
+        </h1>
+
+        {/* Glassmorphism Card */}
+        <div class="w-full max-w-md relative z-10 glass-casino rounded-3xl p-6 space-y-6">
+          {/* Instruction Box */}
+          <div class="bg-gradient-to-r from-fuchsia-950/30 to-violet-950/30 rounded-2xl p-5 text-center space-y-1.5 border border-violet-500/10">
+            <p class="text-white font-bold text-sm tracking-wide">
+              {casinoNeon.card?.instructionTitle || "ACCESO SIMPLE Y DIRECTO"}
+            </p>
+            <p class="text-zinc-400 text-sm">
+              {casinoNeon.card?.instructionSubtitle || "Te derivamos por WhatsApp con una persona disponible para ayudarte."}
+            </p>
+          </div>
+
+          {/* Steps List */}
+          <div class="space-y-3">
+            {casinoNeon.card?.steps?.map((step) => (
+              <div class="flex items-center gap-4 bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-4">
+                <div class="flex-shrink-0 w-10 h-10 rounded-full bg-zinc-950 border border-zinc-800 flex items-center justify-center text-white font-bold text-lg shadow-inner">
+                  {step.number}
+                </div>
+                <div class="flex-1 min-w-0 text-left">
+                  <p class="text-white font-bold text-sm tracking-wide">{step.title}</p>
+                  <p class="text-zinc-400 text-xs mt-0.5 leading-relaxed">{step.subtitle}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* CTA Button - uses existing whatsapp click handler */}
+          <a
+            id="whatsappButton"
+            href="#"
+            class="w-full py-4 rounded-full font-extrabold text-white uppercase tracking-wider text-base btn-neon transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-fuchsia-500/50 focus:ring-offset-2 focus:ring-offset-black flex items-center justify-center gap-2"
+          >
+            <span>{casinoNeon.card?.ctaText || "🚀 CREAR MI USUARIO"}</span>
+          </a>
+
+          {/* Legal Text inside the card */}
+          <p class="text-zinc-500 text-xs text-center mt-4 tracking-wide">
+            {casinoNeon.footer?.legalText || "Servicio exclusivo para mayores de 18 años."}
+          </p>
+        </div>
+
+        {/* Footer */}
+        <footer class="w-full max-w-md mt-8 text-center space-y-4 relative z-10">
+          <div class="flex justify-center gap-2">
+            {casinoNeon.footer?.badges?.map((badge) => (
+              <span class="px-4 py-1.5 rounded-full text-xs font-bold text-white border border-zinc-800 bg-zinc-900/40 backdrop-blur-sm">
+                {badge}
+              </span>
+            ))}
+          </div>
+          <p class="text-zinc-500 text-xs tracking-wide">{casinoNeon.footer?.finalText || "Usá la plataforma de manera responsable."}</p>
+        </footer>
+      </div>
     )
   }
 </div>

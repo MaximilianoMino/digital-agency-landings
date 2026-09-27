@@ -36,3 +36,51 @@
   }
 }
 
+@layer utilities {
+  /* Gradient text neon */
+  .text-gradient-neon {
+    @apply bg-gradient-to-r from-fuchsia-500 to-violet-500 bg-clip-text text-transparent;
+  }
+  
+  /* Neon glow para textos */
+  .neon-glow-fuchsia {
+    filter: drop-shadow(0 0 12px rgba(217, 70, 239, 0.8));
+  }
+  .neon-glow-violet {
+    filter: drop-shadow(0 0 12px rgba(168, 85, 247, 0.6));
+  }
+  
+  /* Glassmorphism base */
+  .glass-casino {
+    @apply bg-black/40 backdrop-blur-xl border border-violet-500/20;
+    box-shadow: 0 0 40px rgba(168, 85, 247, 0.15);
+  }
+  
+  /* Neon button glow */
+  .btn-neon {
+    @apply bg-gradient-to-r from-fuchsia-500 to-violet-500;
+    box-shadow: 
+      0 0 24px rgba(217, 70, 239, 0.6),
+      0 8px 24px rgba(168, 85, 247, 0.4);
+  }
+  .btn-neon:hover {
+    box-shadow: 
+      0 0 32px rgba(217, 70, 239, 0.8),
+      0 12px 32px rgba(168, 85, 247, 0.5);
+  }
+  
+  /* Pulsing dot animation */
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.9); }
+  }
+  .animate-pulse-dot {
+    animation: pulse-dot 1.5s ease-in-out infinite;
+  }
+  
+  /* Radial gradient background helper */
+  .bg-radial-neon {
+    background: radial-gradient(ellipse at center, rgba(168, 85, 247, 0.1) 0%, transparent 70%);
+  }
+}
+

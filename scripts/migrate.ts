@@ -1,5 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
-import { config as landingConfig } from "../src/config/mapelle/nm-landing-003";
+import { config as landingConfig } from "../src/config/democlient/agus";
 import dotenv from "dotenv";
 import yargs from "yargs/yargs";
 import { hideBin } from "yargs/helpers";
@@ -30,8 +30,8 @@ const argv = yargs(hideBin(process.argv))
   .help().argv as { mode: "insert" | "update" | "upsert"; slug: string };
 
 const { mode, slug: SLUG } = argv; // El SLUG ahora viene del argumento
-const USER_ID = "cd0e1b0f-9b61-47ab-930f-baa72689324a";
-const CLIENT_SLUG = "brzo";
+const USER_ID = "c7645a63-6a8d-4d1b-884e-810035cd2c9d";
+const CLIENT_SLUG = "grupo-azar";
 
 async function executeOperation() {
   console.log(`Starting operation: ${mode.toUpperCase()} on slug: ${SLUG}...`);
@@ -61,7 +61,7 @@ async function executeOperation() {
         .single();
       if (!result.data) {
         throw new Error(
-          `UPDATE failed: Landing with slug '${SLUG}' not found.`
+          `UPDATE failed: Landing with slug '${SLUG}' not found.`,
         );
       }
       break;

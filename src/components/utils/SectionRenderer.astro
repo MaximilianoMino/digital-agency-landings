@@ -3,6 +3,7 @@
 
 // Importa todos los componentes de sección posibles
 import type { Section } from "../../config/types";
+import AnimatedBackground from "../features/AnimatedBackground.astro";
 import GameCarousel from "../features/GameCarousel.astro";
 import WinnerToast from "../features/WinnerToast.astro";
 import Hero from "../sections/Hero.astro";
@@ -65,6 +66,9 @@ const { sections, theme, logo, slug, client_slug } = Astro.props;
       }
       if (section.type === "winnerToast" && section.data.enabled) {
         return <WinnerToast winners={section.data.winners} />;
+      }
+      if (section.type === "background") {
+        return <AnimatedBackground starCount={section.data.starCount} />;
       }
 
       return null;
